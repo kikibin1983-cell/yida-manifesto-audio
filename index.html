@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>中共一大纪念馆 · 镇馆之宝语音讲解</title>
+  <style>
+    :root {
+      --crimson: #9E1B24;
+      --crimson-dark: #6E1017;
+      --gold: #D4A853;
+      --paper: #FAF5EB;
+      --ink: #241E1C;
+      --muted: #6C5F57;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+      background: linear-gradient(180deg, #6E1017 0%, #8E1821 38%, #FAF5EB 38.2%, #FAF5EB 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 20px 16px 36px;
+    }
+    .container {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(212, 168, 83, 0.2);
+      border: 1px solid rgba(212, 168, 83, 0.65);
+      color: #F8E5B8;
+      font-size: 12px;
+      letter-spacing: 1px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero-title {
+      color: #FFFDF8;
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+    .hero-sub {
+      color: rgba(255, 245, 230, 0.85);
+      font-size: 13px;
+      margin-bottom: 18px;
+    }
+    .player-card {
+      background: #FFFFFF;
+      border-radius: 18px;
+      box-shadow: 0 14px 36px rgba(110, 16, 23, 0.16);
+      border: 1px solid rgba(212, 168, 83, 0.4);
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+    .cover-stage {
+      background: radial-gradient(circle at 50% 25%, #5A151B 0%, #2B0A0D 100%);
+      border-radius: 12px;
+      padding: 16px 12px 12px;
+      margin-bottom: 18px;
+      text-align: center;
+      border: 1px solid rgba(212, 168, 83, 0.35);
+    }
+    .cover-stage svg {
+      width: 100%;
+      max-width: 300px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+    .cover-caption {
+      color: #F0D9A3;
+      font-size: 12px;
+      margin-top: 8px;
+      letter-spacing: 0.5px;
+    }
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+    .play-btn {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #B51F2A, #7E1119);
+      color: #FFFDF8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 6px 16px rgba(158, 27, 36, 0.35);
+      transition: transform 0.15s ease;
+    }
+    .play-btn:active { transform: scale(0.95); }
+    .play-btn svg { width: 24px; height: 24px; fill: currentColor; }
+    .track-info { flex: 1; min-width: 0; }
+    .track-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    .track-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+    .eq span {
+      width: 3px;
+      height: 4px;
+      background: var(--crimson);
+      border-radius: 2px;
+      transition: height 0.2s;
+    }
+    .playing .eq span:nth-child(1) { animation: bounce 0.65s infinite alternate; }
+    .playing .eq span:nth-child(2) { animation: bounce 0.45s infinite alternate 0.15s; }
+    .playing .eq span:nth-child(3) { animation: bounce 0.55s infinite alternate 0.3s; }
+    @keyframes bounce {
+      from { height: 3px; }
+      to { height: 12px; }
+    }
+    .progress-wrap {
+      margin-top: 8px;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--crimson);
+      height: 6px;
+      cursor: pointer;
+    }
+    .time-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .transcript-card {
+      background: #FFFFFF;
+      border-radius: 16px;
+      padding: 18px 20px;
+      border: 1px solid rgba(158, 27, 36, 0.12);
+      box-shadow: 0 6px 18px rgba(36, 30, 28, 0.05);
+    }
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--crimson-dark);
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(158, 27, 36, 0.2);
+    }
+    .transcript-card p {
+      font-size: 14px;
+      line-height: 1.85;
+      color: #362E2B;
+      margin-bottom: 12px;
+      text-indent: 2em;
+    }
+    .transcript-card p:last-child { margin-bottom: 0; }
+    .footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="badge">★ 中共一大纪念馆 · 展品语音导览</div>
+    <h1 class="hero-title">《共产党宣言》首个中文全译本</h1>
+    <p class="hero-sub">1920年8月水红初版 · 1920年9月蓝色再版（镇馆之宝）</p>
+
+    <div class="player-card" id="playerCard">
+      <div class="cover-stage">
+        <svg viewBox="0 0 360 175" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="1920年红蓝姐妹本共产党宣言">
+          <defs>
+            <linearGradient id="redCover" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#D96B6B"/>
+              <stop offset="100%" stop-color="#B03A3E"/>
+            </linearGradient>
+            <linearGradient id="blueCover" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#4A74A5"/>
+              <stop offset="100%" stop-color="#28476E"/>
+            </linearGradient>
+          </defs>
+          <!-- Pedestal -->
+          <rect x="20" y="148" width="320" height="16" rx="4" fill="#4B1116" stroke="#D4A853" stroke-width="1"/>
+          <!-- Red Book (1920.8) -->
+          <g transform="translate(52, 16) rotate(-2)">
+            <rect x="4" y="4" width="110" height="132" rx="3" fill="#F2E6D0"/>
+            <rect x="0" y="0" width="110" height="132" rx="3" fill="url(#redCover)" stroke="#F6E5C5" stroke-width="1.2"/>
+            <rect x="8" y="8" width="94" height="116" fill="none" stroke="#FCE8D5" stroke-width="0.9" stroke-dasharray="2 1"/>
+            <text x="55" y="25" text-anchor="middle" fill="#FFF7EC" font-size="11.5" font-weight="700" font-family="SimSun, serif">共党产宣言</text>
+            <rect x="27" y="34" width="56" height="62" rx="2" fill="#F4E9D8" stroke="#7A1D21" stroke-width="1"/>
+            <!-- Stylized Marx portrait bust -->
+            <circle cx="55" cy="54" r="12" fill="#5A2A27"/>
+            <path d="M40 60 Q55 82 70 60 Q66 76 55 79 Q44 76 40 60Z" fill="#EFE4D2" stroke="#5A2A27" stroke-width="1.2"/>
+            <path d="M35 95 C37 78 73 78 75 95 Z" fill="#46201E"/>
+            <text x="55" y="110" text-anchor="middle" fill="#FFF3E0" font-size="7.5" font-family="SimSun, serif">陈望道译 · 1920.8</text>
+            <text x="55" y="121" text-anchor="middle" fill="#FFE0B2" font-size="6.8">社会主义研究社</text>
+          </g>
+          <!-- Blue Book (1920.9) -->
+          <g transform="translate(196, 16) rotate(2)">
+            <rect x="4" y="4" width="110" height="132" rx="3" fill="#F2E6D0"/>
+            <rect x="0" y="0" width="110" height="132" rx="3" fill="url(#blueCover)" stroke="#F6E5C5" stroke-width="1.2"/>
+            <rect x="8" y="8" width="94" height="116" fill="none" stroke="#DCE9F7" stroke-width="0.9" stroke-dasharray="2 1"/>
+            <text x="55" y="25" text-anchor="middle" fill="#FFFDF8" font-size="11.5" font-weight="700" font-family="SimSun, serif">共产党宣言</text>
+            <rect x="27" y="34" width="56" height="62" rx="2" fill="#F4E9D8" stroke="#1E3859" stroke-width="1"/>
+            <circle cx="55" cy="54" r="12" fill="#2A3F5A"/>
+            <path d="M40 60 Q55 82 70 60 Q66 76 55 79 Q44 76 40 60Z" fill="#EFE4D2" stroke="#2A3F5A" stroke-width="1.2"/>
+            <path d="M35 95 C37 78 73 78 75 95 Z" fill="#1F3047"/>
+            <!-- Zhang Renya Red Seal -->
+            <rect x="12" y="99" width="86" height="13" rx="1" fill="rgba(186,32,40,0.88)" stroke="#FFD6D6" stroke-width="0.6"/>
+            <text x="55" y="108" text-anchor="middle" fill="#FFF5F5" font-size="6.2" font-family="SimSun, serif">张静泉(人亚)秘藏二十余年</text>
+            <text x="55" y="121" text-anchor="middle" fill="#DCE9F7" font-size="6.8">1920年9月再版</text>
+          </g>
+        </svg>
+        <div class="cover-caption">1920年8月水红初版（左）与 9月蓝色再版（右）“姐妹本”</div>
+      </div>
+
+      <div class="controls">
+        <button class="play-btn" id="playBtn" aria-label="播放或暂停语音讲解">
+          <svg id="playIcon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <svg id="pauseIcon" viewBox="0 0 24 24" style="display:none;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+        </button>
+        <div class="track-info">
+          <div class="track-title">真理的味道非常甜 · 展品讲解</div>
+          <div class="track-meta">
+            <span class="eq" aria-hidden="true"><span></span><span></span><span></span></span>
+            <span id="statusText">点击左侧按钮收听语音讲解</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="progress-wrap">
+        <input type="range" id="seekBar" min="0" max="100" value="0" step="0.1" />
+        <div class="time-row">
+          <span id="curTime">00:00</span>
+          <span id="durTime">01:25</span>
+        </div>
+      </div>
+      <audio id="audioEl" preload="metadata" src="audio.mp3"></audio>
+    </div>
+
+    <div class="transcript-card">
+      <div class="section-head">📜 语音讲解词（可同步跟读）</div>
+      <p>大家好，欢迎来到中共一大纪念馆！今天，我要为大家介绍这里的“镇馆之宝”——1920年出版的《共产党宣言》首个中文全译本。</p>
+      <p>在纪念馆的展柜里，静静陈列着两本巴掌大小的小册子：一本是水红色封面，另一本是蓝色封面，它们被称为珍贵的“姐妹本”。细心的同学会发现，1920年8月印刷的水红色初版封面上，书名竟然错印成了“共党产宣言”，这是当时排版匆忙留下的历史印记。仅仅过了一个月，初版一千册就被抢购一空。1920年9月再版时，书名被纠正为《共产党宣言》，封面也换成了沉稳的蓝色。</p>
+      <p>这本书的译者是陈望道先生。1920年春天，他在浙江义乌老家的柴房里日夜翻译。有一次，母亲送来一盘粽子和一碟红糖。陈望道翻译得太入迷，竟然把粽子蘸着黑墨水吃了下去，还笑着对母亲说：“甜极了！”这就是广为流传的故事——“真理的味道非常甜”。</p>
+      <p>更令人动容的是，展柜里这本蓝色再版的封面上，盖着一枚长方形印章，写着“张静泉（人亚）同志秘藏山穴二十余年的书报”。1927年白色恐怖时期，早期党员张人亚冒着生命危险将它带回宁波老家，由老父亲藏在衣冠冢中默默守护了二十多年，直到新中国成立后才完整交还给党。</p>
+      <p>薄薄五十六页的小册子，承载着真理的光芒与先辈的信仰，点燃了中国革命的火种。谢谢大家的聆听！</p>
+    </div>
+
+    <div class="footer-note">中共一大纪念馆 · 红色文物研学小报配套音频</div>
+  </div>
+
+  <script>
+    const audio = document.getElementById('audioEl');
+    const playBtn = document.getElementById('playBtn');
+    const playIcon = document.getElementById('playIcon');
+    const pauseIcon = document.getElementById('pauseIcon');
+    const seekBar = document.getElementById('seekBar');
+    const curTime = document.getElementById('curTime');
+    const durTime = document.getElementById('durTime');
+    const statusText = document.getElementById('statusText');
+    const playerCard = document.getElementById('playerCard');
+
+    function fmt(sec) {
+      if (!isFinite(sec)) return '00:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().catch(() => {
+          statusText.textContent = '请再次点击播放音频';
+        });
+      } else {
+        audio.pause();
+      }
+    });
+
+    audio.addEventListener('play', () => {
+      playIcon.style.display = 'none';
+      pauseIcon.style.display = 'block';
+      playerCard.classList.add('playing');
+      statusText.textContent = '正在播放展品语音讲解…';
+    });
+
+    audio.addEventListener('pause', () => {
+      playIcon.style.display = 'block';
+      pauseIcon.style.display = 'none';
+      playerCard.classList.remove('playing');
+      statusText.textContent = '已暂停 · 点击继续收听';
+    });
+
+    audio.addEventListener('ended', () => {
+      statusText.textContent = '讲解播放完毕 · 点击重听';
+    });
+
+    audio.addEventListener('loadedmetadata', () => {
+      durTime.textContent = fmt(audio.duration);
+    });
+
+    audio.addEventListener('timeupdate', () => {
+      curTime.textContent = fmt(audio.currentTime);
+      if (audio.duration) {
+        seekBar.value = (audio.currentTime / audio.duration) * 100;
+      }
+    });
+
+    seekBar.addEventListener('input', () => {
+      if (audio.duration) {
+        audio.currentTime = (seekBar.value / 100) * audio.duration;
+      }
+    });
+  </script>
+</body>
+</html>
